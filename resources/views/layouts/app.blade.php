@@ -10,35 +10,17 @@
 
 <body>
 
-<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('students.index') }}">
-            Training Institute
-        </a>
+    <x-navbar />
 
-        <div class="navbar-nav">
-            <a class="nav-link" href="{{ route('students.index') }}">
-                Students
-            </a>
+    <main class="container">
 
-            <a class="nav-link" href="{{ route('courses.index') }}">
-                Courses
-            </a>
-        </div>
-    </div>
-</nav>
+        <x-alert />
 
-<main class="container">
+        @yield('content')
 
-    @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
+    </main>
 
-    @yield('content')
-
-</main>
+    <x-footer />
 
 </body>
 </html>

@@ -8,3 +8,5 @@ Route::get('/', fn () => redirect()->route('students.index'));
 
 Route::resource('students', StudentController::class);
 Route::resource('courses', CourseController::class);
+
+
