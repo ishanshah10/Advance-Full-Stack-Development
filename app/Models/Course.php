@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Models;
-
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
@@ -19,4 +19,9 @@ class Course extends Model
         'fee' => 'decimal:2',
         'is_active' => 'boolean',
     ];
+    // Each course belongs to one user
+public function user()
+{
+    return $this->belongsTo(User::class);
+}
 }
