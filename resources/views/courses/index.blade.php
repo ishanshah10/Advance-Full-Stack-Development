@@ -13,6 +13,19 @@
     </a>
 </div>
 
+<div class="mb-3">
+    <label for="course-search" class="form-label">
+        Search Courses
+    </label>
+
+    <input
+        type="search"
+        id="course-search"
+        class="form-control"
+        placeholder="Search by course name..."
+    >
+</div>
+
 <div class="table-responsive">
 
     <table class="table table-striped align-middle">
@@ -29,7 +42,7 @@
         </tr>
         </thead>
 
-        <tbody>
+        <tbody id="course-results">
 
         @forelse($courses as $course)
 
@@ -94,5 +107,111 @@
     </table>
 
 </div>
+<script>
+
+const searchInput =
+    document.querySelector('#course-search');
+
+const courseResults =
+    document.querySelector('#course-results');
+
+let searchTimeout;
+
+let searchController = null;
+
+async function searchCourses(search)
+{
+    try
+    {
+        if (searchController) {
+            searchController.abort();
+        }
+
+        searchController =
+            new AbortController();
+
+        const params =
+            new URLSearchParams({
+                search: search
+            });
+
+        const response =
+            await fetch(
+                `/courses/search?${params}`,
+                {
+                    signal:
+                        searchController.signal
+                }
+            );
+
+        const courses =
+            await response.json();
+
+        if (courses.length === 0) {
+            courseResults.innerHTML = `
+                <tr>
+                    <td colspan="7">
+                        No courses found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        let html = '';
+
+        courses.forEach((course, index) => {
+
+            html += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${course.name}</td>
+                    <td>${course.duration} weeks</td>
+                    <td>$ ${Number(course.fee).toFixed(2)}</td>
+                    <td>${course.difficulty}</td>
+                    <td>${course.is_active ? 'Active' : 'Inactive'}</td>
+                    <td>
+                        <a href="/courses/${course.id}"
+                            class="btn btn-sm btn-info">
+                            View
+                        </a>
+                    </td>
+                </tr>
+            `;
+        });
+
+        courseResults.innerHTML = html;
+    }
+    catch(error)
+    {
+        if (error.name === 'AbortError')
+        {
+            return;
+        }
+
+        console.error(error);
+    }
+}
+
+
+
+searchInput.addEventListener(
+    'input',
+    function ()
+    {
+        clearTimeout(searchTimeout);
+
+        searchTimeout = setTimeout(() => {
+
+            searchCourses(
+                this.value
+            );
+
+        }, 500);
+    }
+);
+
+</script>
 
 @endsection

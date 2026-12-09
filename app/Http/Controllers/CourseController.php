@@ -87,4 +87,24 @@ public function index()
         ->route('courses.index')
         ->with('success', 'Course deleted successfully.');
 }
+public function search(Request $request)
+{
+    $search = $request->get('search', '');
+
+    if (auth()->user()->role === 'admin') {
+        $query = Course::query();
+    } else {
+        $query = auth()->user()->courses();
+    }
+
+    if (!empty($search)) {
+        $query->where('name', 'like', "%{$search}%");
+    }
+
+    $courses = $query
+        ->latest()
+        ->get();
+
+    return response()->json($courses);
+}
 }
