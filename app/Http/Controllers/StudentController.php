@@ -24,12 +24,10 @@ class StudentController extends Controller
         ];
     }
 
-    public function index()
-    {
-        $students = Student::latest()->paginate(10);
-
-        return view('students.index', compact('students'));
-    }
+  public function index()
+{
+    return view('students.index');
+}
 
     public function create()
     {
@@ -78,4 +76,34 @@ class StudentController extends Controller
             ->route('students.index')
             ->with('success', 'Student deleted successfully.');
     }
+
+    public function data(Request $request)
+{
+    $search = $request->get('search', '');
+
+    $page = (int) $request->get('page', 1);
+
+    $perPage = 10;
+
+    $query = Student::query();
+
+    if (!empty($search)) {
+        $query->where('name', 'like', "%{$search}%")
+              ->orWhere('email', 'like', "%{$search}%");
+    }
+
+    $totalStudents = $query->count();
+
+    $students = $query
+        ->latest()
+        ->skip(($page - 1) * $perPage)
+        ->take($perPage)
+        ->get();
+
+    return response()->json([
+        'students' => $students,
+        'current_page' => $page,
+        'last_page' => ceil($totalStudents / $perPage),
+    ]);
+}
 }

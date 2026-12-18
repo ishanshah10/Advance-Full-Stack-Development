@@ -4,42 +4,157 @@
 
 @section('content')
 
-<h1 class="h3 mb-3">
+<!-- Page Heading -->
+<h1
+    style="
+        font-size:36px;
+        font-weight:700;
+        color:#1f2937;
+        margin-bottom:25px;
+    "
+>
     {{ $student->name }}
 </h1>
 
-<dl class="row">
 
-    <dt class="col-sm-3">Email</dt>
-    <dd class="col-sm-9">{{ $student->email }}</dd>
+<!-- Student Details Card -->
+<div
+    style="
+        background:white;
+        border:1px solid #e5e7eb;
+        border-radius:12px;
+        padding:30px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.05);
+        max-width:900px;
+    "
+>
 
-    <dt class="col-sm-3">Phone</dt>
-    <dd class="col-sm-9">{{ $student->phone }}</dd>
+    <h2
+        style="
+            font-size:22px;
+            font-weight:600;
+            color:#374151;
+            margin-bottom:20px;
+        "
+    >
+        Student Information
+    </h2>
 
-    <dt class="col-sm-3">Address</dt>
-    <dd class="col-sm-9">{{ $student->address }}</dd>
+    <!-- Email -->
+    <div style="
+        padding:14px 0;
+        border-bottom:1px solid #e5e7eb;
+    ">
+        <strong style="color:#374151;">Email</strong>
 
-    <dt class="col-sm-3">Date of Birth</dt>
-    <dd class="col-sm-9">
-        {{ $student->date_of_birth->format('d M Y') }}
-    </dd>
+        <p style="margin-top:6px;">
+            {{ $student->email }}
+        </p>
+    </div>
 
-    <dt class="col-sm-3">Created</dt>
-    <dd class="col-sm-9">{{ $student->created_at }}</dd>
 
-    <dt class="col-sm-3">Updated</dt>
-    <dd class="col-sm-9">{{ $student->updated_at }}</dd>
+    <!-- Phone -->
+    <div style="
+        padding:14px 0;
+        border-bottom:1px solid #e5e7eb;
+    ">
+        <strong style="color:#374151;">Phone</strong>
 
-</dl>
+        <p style="margin-top:6px;">
+            {{ $student->phone }}
+        </p>
+    </div>
 
-<a href="{{ route('students.edit', $student) }}"
-   class="btn btn-warning">
-    Edit
-</a>
 
-<a href="{{ route('students.index') }}"
-   class="btn btn-secondary">
-    Back
-</a>
+    <!-- Address -->
+    <div style="
+        padding:14px 0;
+        border-bottom:1px solid #e5e7eb;
+    ">
+        <strong style="color:#374151;">Address</strong>
+
+        <p style="margin-top:6px;">
+            {{ $student->address }}
+        </p>
+    </div>
+
+
+    <!-- Date of Birth -->
+    <div style="
+        padding:14px 0;
+        border-bottom:1px solid #e5e7eb;
+    ">
+        <strong style="color:#374151;">Date of Birth</strong>
+
+        <p style="margin-top:6px;">
+            {{ $student->date_of_birth->format('d M Y') }}
+        </p>
+    </div>
+
+
+    <!-- Created Date -->
+    <div style="
+        padding:14px 0;
+        border-bottom:1px solid #e5e7eb;
+    ">
+        <strong style="color:#374151;">Created</strong>
+
+        <p style="margin-top:6px;">
+            {{ $student->created_at->format('d M Y, h:i A') }}
+        </p>
+    </div>
+
+
+    <!-- Updated Date -->
+    <div style="padding:14px 0;">
+        <strong style="color:#374151;">Updated</strong>
+
+        <p style="margin-top:6px;">
+            {{ $student->updated_at->format('d M Y, h:i A') }}
+        </p>
+    </div>
+
+
+    <!-- Action Buttons -->
+    <div
+        style="
+            display:flex;
+            gap:10px;
+            margin-top:25px;
+            flex-wrap:wrap;
+        "
+    >
+
+        <a
+            href="{{ route('students.edit', $student) }}"
+            style="
+                background:#facc15;
+                color:black;
+                padding:12px 24px;
+                border-radius:8px;
+                text-decoration:none;
+                font-weight:600;
+            "
+        >
+            Edit
+        </a>
+
+        <a
+            href="{{ route('students.index') }}"
+            style="
+                background:#6b7280;
+                color:white;
+                padding:12px 24px;
+                border-radius:8px;
+                text-decoration:none;
+                font-weight:600;
+            "
+        >
+            Back
+        </a>
+
+    </div>
+
+</div>
 
 @endsection

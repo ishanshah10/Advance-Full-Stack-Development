@@ -4,14 +4,39 @@
 
 @section('content')
 
-<h1 class="h3 mb-3">Edit Course</h1>
+<h1
+    style="
+        font-size:36px;
+        font-weight:bold;
+        color:#1f2937;
+        margin-bottom:20px;
+    "
+>
+    Edit Course
+</h1>
 
-<form action="{{ route('courses.update', $course) }}" method="POST">
+<div
+    style="
+        background:white;
+        border:1px solid #e5e7eb;
+        border-radius:12px;
+        padding:24px;
+        box-shadow:0 2px 8px rgba(0,0,0,0.05);
+        max-width:900px;
+    "
+>
 
-    @method('PUT')
+    <form
+        action="{{ route('courses.update', $course) }}"
+        method="POST"
+    >
 
-    @include('courses._form')
+        @method('PUT')
 
-</form>
+        @include('courses._form')
+
+    </form>
+
+</div>
 
 @endsection

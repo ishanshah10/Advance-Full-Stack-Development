@@ -1,5 +1,11 @@
-<footer class="bg-light text-center py-3 mt-5">
-    <p class="mb-0">
-        © {{ date('Y') }} Training Institute Management System
-    </p>
+<footer
+    style="
+        background:#1e293b;
+        color:white;
+        text-align:center;
+        padding:16px;
+        margin-top:40px;
+    "
+>
+    © {{ date('Y') }} Training Institute Management System
 </footer>
