@@ -1,0 +1,68 @@
+/* Responsive table container */
+
+.responsive-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Keep columns readable */
+
+.responsive-data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Prevent awkward text wrapping */
+
+.responsive-data-table th,
+.responsive-data-table td {
+    white-space: nowrap;
+}
+
+/* Course and Student tables */
+
+.course-data-table {
+    min-width: 900px;
+}
+
+.student-data-table {
+    min-width: 850px;
+}
+
+/* Mobile scrolling information */
+
+/* Hidden on desktop by default */
+.table-scroll-hint {
+    display: none !important;
+}
+
+/* Visible only on smaller screens */
+@media screen and (max-width: 767px) {
+    .table-scroll-hint {
+        display: block !important;
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 12px;
+        text-align: center;
+    }
+}
+
+/* Mobile devices */
+
+@media (max-width: 640px) {
+
+    .table-scroll-hint {
+        display: block;
+    }
+
+    .responsive-table-wrapper {
+        padding-bottom: 8px;
+    }
+
+    .responsive-data-table th,
+    .responsive-data-table td {
+        font-size: 14px;
+    }
+}
